@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Check Key</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 100px;
+      background: #111;
+      color: #fff;
+    }
+    input {
+      padding: 10px;
+      width: 260px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      background: #00ff99;
+      color: #000;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #textBox {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #00ff99;
+      word-break: break-all;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="formBox">
+    <h2>🔐 Nhập Key</h2>
+    <input type="text" id="keyInput" placeholder="Nhập key...">
+    <br>
+    <button onclick="checkKey()">Xác nhận</button>
+  </div>
+
+  <div id="textBox" style="display:none;">
+    <p id="contentText"></p>
+    <button onclick="copyText()">Copy</button>
+  </div>
+
+<script>
+const data = {
+"CIH6rWCLmNpCFfZAJRR": "luyensieuxa | shopacc44329@",
+"CIHY9mBJAyrylTAzlQV": "smilner.humg | yeuhoa76",
+"CIHwbOILmWDFykAbIRD": "dhung2004 | vu1234ns",
+"CIH0c5O1oDsaGlelPVg": "hihihuan12 | tonhieu123",
+"CIH6EZ1EF5g046GR0rp": "trinhlinh0701 | Trinhdinhlinh261",
+"CIH11MxYvkG6dbvBLpC": "vancuong4bhv | vancuong123",
+"CIHV6ErbnRfzSDbXqQe": "maukhaikhung | sexxy123",
+"CIHdIKeffhngIBvZcB5": "truongthuan999 | Van1234567",
+"CIHYGhnd4YsXQ7hdwQs": "hikidando2 | redken77",
+"CIHLImIrH95SwIvvfYL": "quan23082001 | yn09042004",
+"CIHTYrbk6xAfa5CWumM": "kofclone05 | tunglam123",
+"CIHp6v4F72opzP8FG1Q": "VN06022002 | vn06022002",
+"CIH7GRBOmJCcGRQD9d5": "Trang20072000 | trang123",
+"CIHnDQ3cux0n2CquEHS": "dinhhoang30004 | zalozalo113",
+"CIH9xzMbzdWVflZRdTC": "choigameKt01 | vanphiyen1992",
+"CIHWSt2Fmnz3EkrTOsg": "mrquyetvt2 | trieudo23622293",
+"CIHz60k1XYuJpELseay": "fcdongtancr7 | TRANHIEU123",
+"CIHm87GY3kzdIDNAogV": "hhaottran | trantien123",
+"CIHVChlh5XqkVrGnXVe": "vietcongtu113 | trung14021991",
+"CIHdvxlgrGXT6fZ6P5K": "sjjsbdhdnndjfj | truong2003",
+"CIHo822z1Pz9weq2YGE": "valopaudi1 | valopmaybay1",
+"CIHyxP74sWtQOJ2L2qL": "trungphi14 | trungphi140697",
+"CIHi4eiKxX6weXxml4T": "tranhuutien2020 | tranthienphu2017",
+"CIHpPxVDQPOa1lkhSfC": "ljnhdanhbo | vulinh1996z",
+"CIHgTxKPNDcEyb4k8M8": "leking1996 | Tuan01664239516",
+"CIHt4nlkZ3RqM1IWZ60": "t0ilat0i_1996 | toangau12",
+"CIHeD48wQnIdvJYNeEE": "muaavann | van01646498228",
+"CIHaJxCCm0kHP84T6yH": "nguyentuynh | vantoan2001",
+"CIHQJyw2UeyL0IAp4VA": "narutolc34 | tranthanhdat2k5",
+"CIH5oAhqJdRfiDwZaGL": "war_menhuy9xx | tpilysmbis9x",
+"CIHCz3YMf8YcehHd3tU": "TungVinh2k4 | TV12345678",
+"CIHrsmxyQ9sWxBHexdp": "letfuckgo | tuan0909",
+"CIH2QNZ6MB8EEDZOFYc": "VB13022001 | Vjnhbui1302",
+"CIHe8f1UT3ZsI6YJksU": "su10091994 | Zxcvbnm01@",
+"CIH4Oj80JZzYugNC4Rm": "bongbangns | tranlongvu1",
+"CIH1RbXSQSZLrePXgmp": "nvdt.dragon2016 | truongdeptrai20",
+"CIHCs2eU0NcGFJyuZYG": "5vs5ace | vophi994707",
+"CIHOXHc12YpSXBmNAx9": "vietxomto | shopacc52651",
+"CIHF139EtaLeC1FPGcc": "jdxxjkkk | tuong1205",
+"CIH3jDcJ3OLwiesRFfu": "binbin458 | vanchuong123",
+"CIHiMnlugksAlvZ8Ajg": "letrungchinh123 | trongquoc123",
+"CIHrZwHGBpC8BnchVbK": "zozoduybao123 | shop1234",
+"CIHxfBX36FeMLaWohag": "khanhdeptraivly | shopacc302759@",
+"CIH3NuQ71tvXiWJMyrC": "gaim50 | tu0334034781",
+"CIHryf3kodfQgU3Unai": "Trung262006 | Trungpro2609",
+"CIHyEc347Y1YGyM66DZ": "dumpro2 | zxcvbnm1",
+"CIHuDsijvAPCgqxV6Sg": "Totnhat333 | Totnhat555",
+"CIHMv2UYgG0yk7YC260": "nhtl003pk | Trongnghiabaohan",
+"CIH53pcCC77uiyOsnsz": "findsomething4u | trantuan98",
+"CIHiZW2wbE8PGIiNdV2": "tranquocanh890l | vtth1311",
+"CIHjRXseWAcDMQs1fML": "longnhatphi117@gmail.com | tybanh117",
+"CIHXtuP1tDPCFm4OCRV": "hatra2001 | tralichsu1999",
+"CIH8QCQq3zMiW0BvJ4H": "phanvanlong93 | trinhlongnhat1",
+"CIH5UQar81aw6azrIOH": "acgameqty1306 | vothanhson123",
+"CIHBIJF0Nh3vQXFpDY8": "thanhtrollv123 | tropicalmix123",
+"CIHFoY2uaI8eLRjgBsY": "lonvua009 | vietnguyen2k4",
+"CIHYi8rsfbgw7TmZf8G": "hieuganttl | zxcvbnm123",
+"CIHLOz2NLerj2vcrEda": "khabatra | khabatra123",
+"CIHznSeIKxslmH5JcLD": "loveluuminhngoc | trieuhongyen1990",
+"CIHWOioonW0U4EjAE0r": "trongtien67 | Trongtien0823",
+"CIHGKIk6rVTIgBDXc1Y": "sanlovel | sanjonathan98",
+"CIHBr5cOoHzN4FLWwTB": "toan123prone | toantran123",
+"CIHXZ2POvy3vEB0M2yO": "nguyenduyk12345 | shopacc88667",
+"CIHdT4tfDsCNBI4SutK": "Cao___Dat | vandat0961523105",
+"CIHt8kGGgt7erzfVJzP": "Phochienthan | vancanha-z",
+"CIHHDhF8Jwdc6qNLHNP": "ninhquanghuynh | trinhxa2002",
+"CIHmsvXvJPQKmtH56rb": "vcxzdao | vcxzdao123",
+"CIHOiQ6jDUDf1aOnDi8": "manhtoan1092 | toan1992",
+"CIHJZVzJedta2xx34PR": "leggerd01 | vanthe123",
+"CIHFVFCWiuePa371nwa": "hoadambutvn123 | vantu12345",
+"CIHBmBeZK7ACIDNmMSG": "tunghuyenh1 | trantai001",
+"CIH1HpQnYlciEj1RPHt": "kuizay098 | ukmkui098",
+"CIHfViWEclslE2jr2HJ": "phuongvinh850 | vinh12345",
+"CIHSupMCotBAUpMvnUg": "vuakhung1235 | tranvanhoa12345",
+"CIHI5zI0kWM5gsaAN1t": "congtrong108 | trong2007",
+"CIHlJNnVj31Q63P3Xr5": "vinhcuto2kk | vinhyeuhuong05",
+"CIHWg4WON8BuR0JfX68": "vjplamgiang | tuyen12345a",
+"CIHhbaRBBmrbLYMyA8q": "hnkhi12345 | vanhoa161201",
+"CIHIZPfU0tSorII7yKY": "nhoxminhvip | TranCongMinh0207",
+"CIH9Z8d3BQZIEr3rHdB": "vinhbogioheo123 | vinhchode456",
+"CIHIf9d2D0QOmFKV2eu": "chutchomuc | viplasao01",
+"CIHJi0awDZG93qwApGk": "quoctrung1337 | trung22082001",
+"CIHhfsMYEKV5GDczPmG": "HiTopFeed | viet123456789",
+"CIH8mePvZ7HGB1Ddc1b": "Trungga2003zz | trungga2110",
+"CIHxPgCPAiFLzmOVe3R": "satlang | seaways123",
+"CIHfrxplXoZWIwOJETa": "trangtg1 | Valentine0098z",
+"CIHZxw1EarmAo11lorB": "protolua2 | whatyourname2",
+"CIHVLcllR6J4ioWuiVB": "Danzo_100 | xxx.com.vn",
+"CIHfEyv1YpTPSLOJ9TM": "soncuoilun | vietlc1234",
+"CIHPFsYkwqAEk5gv9la": "vuongsh2002 | vuong2002",
+"CIHvu0wz87FdO2IkTmV": "gialac00000 | yeuemlam123",
+"CIHCN9VgWrWKOUAbrc1": "Xuanmanhpro2 | yeuanhemnhe",
+"CIH9kqJwzX1kKB2DoeX": "toan.ck944 | Trungtoan95",
+"CIHff3LXgMqkw8QAUY4": "Ninmapchimbu | sang2006",
+"CIHIBmbFjSdV9SMViDo": "dangtruong9118 | truong2013",
+"CIHuDaa26L9JdIiCqlb": "luuvvu | tu0947872283"
+};
+
+function checkKey() {
+  const input = document.getElementById("keyInput").value.trim();
+
+  if (data[input]) {
+    document.getElementById("formBox").style.display = "none";
+    document.getElementById("contentText").innerText = data[input];
+    document.getElementById("textBox").style.display = "block";
+  } else {
+    alert("Sai key!");
+  }
+}
+
+function copyText() {
+  const text = document.getElementById("contentText").innerText;
+  navigator.clipboard.writeText(text);
+  alert("Đã copy!");
+}
+</script>
+
+</body>
+</html>
